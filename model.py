@@ -1,5 +1,5 @@
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
 from sklearn.preprocessing import StandardScaler
 
 # Load dataset
@@ -12,9 +12,9 @@ y = data["price"]
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
-# Train model
-model = LinearRegression()
+# Train Decision Tree Model
+model = DecisionTreeRegressor()
 model.fit(X_scaled, y)
 
-# Print score
-print("Model Accuracy:", model.score(X_scaled, y))
+# Print accuracy
+print("Decision Tree Accuracy:", model.score(X_scaled, y))
